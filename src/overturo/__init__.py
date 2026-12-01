@@ -10,7 +10,7 @@ exposes the authorize-side public symbols plus the cross-cutting
 errors / models / verify so the relocated tests pass.
 """
 
-__version__ = "2.2.0"
+__version__ = "2.3.0"
 
 from . import consent_records, decisions, meetings, receipts
 from .authorize import (
@@ -57,6 +57,7 @@ from .models import (
     Escalation,
     FlowDisclosureLanguage,
     FlowDisclosures,
+    FlowDisclosureWalletProof,
     JwksKey,
     OfflineVerifyResult,
     OverturoBlockInvocation,
@@ -120,6 +121,7 @@ __all__ = [
     "Escalation",
     "FlowDisclosures",
     "FlowDisclosureLanguage",
+    "FlowDisclosureWalletProof",
     "IssRole",
     "JwksCache",
     "JwksKey",

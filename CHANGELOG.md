@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2.3.0 (2026-12-01)
+### Added
+- `FlowDisclosures["wallet_proof"]` (`discover`): what a flow asks a person to prove from their wallet before they reach the consent, as a `FlowDisclosureWalletProof`: `credential_types` (the type of credential) and `claim_names` (the claims asked from it, by name). Present only for a flow that asks for such a proof; a flow that does is walked on its hosted page, not in an embedded frame.
+### Changed
+- Vendored corpus refreshed: the flow disclosures of a flow that asks for a wallet proof, and the recordings of the platform's later changes.
+
 ## 2.2.0 (2026-11-22)
 ### Added
 - `FlowDisclosureApplication["label_color"]` (`discover`): the colour of text drawn on the brand colour, white or near-black, whichever reads. A button of your own in `primary_color` takes it for its text, and an edge in it when your page's background is below 3:1 against `primary_color`.

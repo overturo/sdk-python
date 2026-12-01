@@ -28,6 +28,7 @@ __all__ = [
     "FlowDisclosureFieldEntry",
     "FlowDisclosureStep",
     "FlowDisclosurePresentation",
+    "FlowDisclosureWalletProof",
     "FlowDisclosureExpiry",
     "FlowDisclosureLocale",
     "FlowDisclosureMechanism",
@@ -279,7 +280,20 @@ class FlowDisclosureLanguage(TypedDict):
     name: str
 
 
-class FlowDisclosures(TypedDict):
+class FlowDisclosureWalletProof(TypedDict):
+    """A wallet proof a flow asks for: the type of credential and the claims asked from it, by name."""
+
+    credential_types: list[str]
+    claim_names: list[str]
+
+
+class _FlowDisclosuresOptional(TypedDict, total=False):
+    # What the person must prove from their wallet before they reach the consent. Present only
+    # for a flow that asks for such a proof; such a flow is walked on its hosted page, not in a frame.
+    wallet_proof: FlowDisclosureWalletProof
+
+
+class FlowDisclosures(_FlowDisclosuresOptional):
     schema: str
     flow: FlowDisclosureFlow
     application: FlowDisclosureApplication
